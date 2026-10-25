@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anurag Karmakar | Software Engineer</title>
+<meta name="description" content="Software engineer building enterprise systems, ServiceNow workspaces, full-stack products and AI workflows.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('t')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#080b14;--panel:rgba(14,19,34,.72);--line:rgba(232,236,244,.12);--mist:#e8ecf4;--dim:#9aa3b8;--signal:#4cc9f0;--ember:#ffb86b;--soft:#c9d0e0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--mist);font:400 1.02rem/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main,nav,footer{position:relative;z-index:1}
+nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);backdrop-filter:blur(16px);max-width:94vw;overflow-x:auto;scrollbar-width:none}
+nav a{padding:7px 14px;border-radius:999px;font-size:.88rem;color:var(--dim);white-space:nowrap;transition:.2s}
+nav a:hover{color:var(--ink);background:var(--mist)}
+section{padding:clamp(4.5rem,10vw,8rem) clamp(1.1rem,6vw,5rem);max-width:1240px;margin:0 auto}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:7rem}
+.hero h1{font-size:clamp(3.2rem,11.5vw,9.5rem);font-weight:800;max-width:9ch}
+.hero h1 span{display:inline-block}
+.lede{max-width:34rem;font-size:clamp(1.1rem,2vw,1.4rem);color:var(--dim);margin:1.6rem 0 2rem}
+.lede b{color:var(--mist);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{padding:13px 24px;border-radius:999px;font-weight:600;border:1px solid var(--line);transition:.25s}
+.btn.main{background:var(--signal);color:var(--ink);border-color:var(--signal)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(76,201,240,.25)}
+.hint{position:absolute;bottom:2rem;color:var(--dim);font-size:.85rem}
+h2{font-size:clamp(2rem,5vw,3.8rem);max-width:18ch;margin-bottom:.8rem}
+.sub{color:var(--dim);max-width:38rem;margin:0 0 2.6rem}
+.card{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:18px;padding:1.6rem}
+.tl{display:grid;gap:18px;border-left:2px solid var(--line);padding-left:clamp(1rem,3vw,2rem);margin-left:6px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:calc(-1 * clamp(1rem,3vw,2rem) - 8px);top:2rem;width:14px;height:14px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px rgba(255,184,107,.18)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--ember);font-weight:600;font-size:.92rem}
+.job h3{font-size:1.5rem;margin:.5rem 0 .2rem}
+.job p{margin:0 0 .8rem;color:var(--dim);font-size:.92rem}
+ul{margin:0;padding-left:1.1rem}li{margin:.35rem 0;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.6rem}
+.filters button{cursor:pointer;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;transition:.2s}
+.filters button[aria-pressed=true],.filters button:hover{color:var(--ink);background:var(--signal);border-color:var(--signal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;perspective:1000px}
+.proj{display:flex;flex-direction:column;gap:.5rem;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .15s,border-color .25s;transform-style:preserve-3d}
+.proj:hover{border-color:var(--signal)}
+.proj small{color:var(--signal);font-weight:600}
+.proj h3{font-size:1.3rem}
+.proj p{margin:0;color:var(--dim);font-size:.94rem;flex:1}
+.proj em{font-style:normal;color:var(--ember);font-size:.9rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.skills h3{font-size:1.15rem;margin-bottom:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:.88rem;color:var(--soft)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.edu h3{font-size:1.3rem;margin:.4rem 0}
+.edu .gpa{color:var(--ember);font-weight:600}
+.hk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.hk h3{font-size:1.15rem;margin:.2rem 0 .4rem}
+.hk .st{display:inline-block;margin-top:.7rem;font-size:.82rem;color:var(--ink);background:var(--ember);border-radius:999px;padding:2px 12px;font-weight:600}
+.cta{text-align:center;padding:clamp(2rem,6vw,4rem)}
+.cta h2{margin:0 auto 1rem;max-width:20ch}
+.cta .btns{justify-content:center;margin-top:1.8rem}
+footer{text-align:center;color:var(--dim);font-size:.85rem;padding:2rem 1rem 3rem}
+[hidden]{display:none!important}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--signal),var(--ember));z-index:9}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,20px);opacity:0;background:var(--mist);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;transition:.3s;z-index:9;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.back{display:inline-block;color:var(--dim);margin-bottom:1.5rem}.back:hover{color:var(--signal)}
+.gantt{margin-bottom:2rem}.gantt .rows{position:relative;display:grid;gap:8px;margin-bottom:.8rem}
+.gantt .row{position:relative;height:26px}
+.gantt .bar{position:absolute;top:0;height:100%;border-radius:8px;background:rgba(76,201,240,.28);border:1px solid var(--signal);font-size:.76rem;padding:2px 8px;overflow:hidden;white-space:nowrap}
+.gantt .today{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ember);box-shadow:0 0 12px var(--ember)}
+.gantt .axis{display:flex;justify-content:space-between;color:var(--dim);font-size:.82rem}
+.hk{align-items:start}
+details.card{padding:0}summary{list-style:none;cursor:pointer;padding:1.3rem 1.5rem;display:grid;gap:.4rem}
+summary::-webkit-details-marker{display:none}details[open] summary{border-bottom:1px solid var(--line)}
+.dbody{padding:1.2rem 1.5rem 1.5rem;display:grid;gap:.9rem}
+.badge{justify-self:start;font-size:.8rem;font-weight:600;border-radius:999px;padding:2px 12px;border:1px solid var(--line)}
+.badge.live{background:var(--ember);color:var(--ink);border-color:var(--ember)}
+.badge.soon{color:var(--signal);border-color:var(--signal)}
+.badge.done,.badge.tbc{color:var(--dim)}
+.prog{height:4px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--ember)}
+:root[data-theme=light]{--ink:#f4f6fb;--panel:rgba(255,255,255,.74);--line:rgba(13,18,32,.14);--mist:#0d1220;--dim:#4b5468;--soft:#2a3246;--signal:#0b6fa4;--ember:#b45309;color-scheme:light}
+body{transition:background .4s,color .4s}
+nav button{font:inherit;font-size:.88rem;background:none;border:0;cursor:pointer;color:var(--dim);padding:7px 14px;border-radius:999px;transition:.2s}nav button:hover{color:var(--ink);background:var(--mist)}
+#glow{position:fixed;width:460px;height:460px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(76,201,240,.13),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:70%;top:30%}
+@media(hover:none){#glow{display:none}}
+.card{position:relative}.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(76,201,240,.16),transparent 60%)}.card:hover::after{opacity:1}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:var(--panel);backdrop-filter:blur(10px)}
+.marq div{display:flex;width:max-content;animation:mq 34s linear infinite;font:800 1.6rem "Bricolage Grotesque",sans-serif;color:var(--dim)}
+.marq span{padding-right:2.6rem}.marq span:nth-child(even){color:var(--signal)}@keyframes mq{to{transform:translateX(-50%)}}
+.th{position:relative;border-radius:12px;padding-top:22px;overflow:hidden;margin-bottom:.5rem;border:1px solid var(--line)}
+.th::before{content:"";position:absolute;left:10px;top:8px;width:7px;height:7px;border-radius:50%;background:#ff5f57;box-shadow:13px 0 #febc2e,26px 0 #28c840}
+.th svg,.th img{display:block;width:100%;height:auto}
+.cf{display:grid;gap:12px;max-width:520px;margin:2rem auto 0;text-align:left}
+.cf input,.cf textarea{font:inherit;color:var(--mist);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.cf .btn{cursor:pointer}.cf small{color:var(--dim);text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.marq div{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="bar"></div><div id="glow"></div><div id="toast" role="status"></div>
+<nav aria-label="Primary"><a href="#top">Home</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#hackathons">Hackathons</a><a href="#contact">Contact</a><button type="button" id="theme" aria-label="Switch colour theme">Light</button></nav>
+<main id="top">
+<section class="hero">
+<h1 id="name" aria-label="Anurag Karmakar"></h1>
+<p class="lede">Software engineer at STMicroelectronics. I build <b>enterprise systems</b>, <b>ServiceNow workspaces</b>, full-stack products and <b>AI workflows</b> that hold up in production.</p>
+<div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+<span class="hint">Move your cursor and scroll. The network responds.</span>
+</section>
+<div class="marq" aria-hidden="true"><div></div></div>
+
+<section id="experience"><h2>Enterprise systems with real production impact.</h2><p class="sub">ServiceNow automation, CI/CD, enterprise web apps and security research across three roles.</p><div class="tl" id="jobs"></div></section>
+
+<section id="work"><h2>Platforms, AI systems and applications.</h2><p class="sub">Eleven open-source projects across AI, analytics, automation and web apps.</p><div class="filters" id="filters" role="group" aria-label="Filter projects"></div><div class="grid" id="projects"></div></section>
+
+<section id="skills"><h2>Tools I build with.</h2><p class="sub">From TypeScript front ends to Spring Boot services and LLM workflows.</p><div class="skills" id="skillGrid"></div>
+<div class="edu" style="margin-top:3.5rem" id="edu"></div></section>
+
+<section id="hk-teaser"><div class="card cta"><h2>Six hackathons on the calendar.</h2><p class="sub" style="margin:0 auto" id="hkLine"></p><div class="btns"><a class="btn main" href="#hackathons">Open the hackathons page</a></div></div></section>
+
+<section id="contact"><div class="card cta"><h2>Let’s build the next high-impact system together.</h2><p class="sub" style="margin:0 auto">Enterprise automation, AI-enabled workflows and product-ready platforms.</p>
+<div class="btns"><a class="btn main" href="mailto:anuragkar2503@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/anurag-karmakar-a23b8918a/" target="_blank" rel="noreferrer">LinkedIn</a><a class="btn" href="https://github.com/AnuragkGithub" target="_blank" rel="noreferrer">GitHub</a><button class="btn" id="copy" type="button">Copy email</button><a class="btn" id="resume" hidden download>Download resume</a><a class="btn" href="tel:+918073497325">Call</a></div><form id="cf" class="cf"><input name="n" placeholder="Your name" aria-label="Your name" required><input name="e" type="email" placeholder="Your email" aria-label="Your email" required><textarea name="m" rows="4" placeholder="What would you like to build?" aria-label="Message" required></textarea><button class="btn main" type="submit">Send message</button><small>Opens your email app with the message ready to send.</small></form></div></section>
+</main>
+<main id="hkview" hidden><section><a class="back" href="#top">← Back to portfolio</a><h2>Hackathons I’m competing in.</h2><p class="sub">Six registered events this season. Countdowns update live. Open a card for focus areas, rewards and links.</p><div class="card gantt" id="gantt"></div><div class="filters" id="hkFilters" role="group" aria-label="Filter hackathons"></div><div class="hk" id="hkList"></div></section></main>
+<footer>© 2026 Anurag Karmakar</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const jobs=[
+["STMicroelectronics","July 2025 – Present","Project Trainee (Software Engineer Intern)","Greater Noida, India",["Built enterprise-scale internal web apps with TypeScript, Vue.js and Java (Spring Boot).","Wrote TypeScript automation tests for end-to-end workflows and edge cases, cutting manual regression effort.","Configured ServiceNow Strategic Portfolio Management: Resource Assignment, Project Workspace and Resource Workspace.","Contributing to a new ServiceNow Workspace with stakeholders and senior developers."]],
+["Tata Elxsi","August 2022 – November 2022","Cyber Security Developer and Researcher","Bengaluru, India",["Developed a fuzzing framework to check for malicious code, serving 100+ viewers.","Gathered security updates and vulnerabilities using Hack The Box.","Addressed security issues that affected Netflix over the past three years."]],
+["Infelearn","May 2021 – June 2021","Software Developer","Bengaluru, India",["Built a web chatbot with jQuery and RiveScript.","Refined a donation portal to make payments more reliable for 20 new users."]]];
+$('#jobs').innerHTML=jobs.map(j=>`<article class="card job"><div class="meta"><span>${j[0]}</span><span>${j[1]}</span></div><h3>${j[2]}</h3><p>${j[3]}</p><ul>${j[4].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const P=[["AgentOps-AI","AI & Data","AI-powered ops workflows for intelligent automation and monitoring."],["Dashboard","Analytics","Interactive analytics dashboard for business metrics and system insights."],["ESG-Data-Ingestion","Analytics","Data pipeline for ESG reporting, validation and operational analytics."],["Scalable-Data-Processing-API","Platforms","High-throughput API for data processing, integration and real-time delivery."],["Expense-AI","AI & Data","Expense assistant that uses AI to categorize and summarize spend."],["Data-AI-Assistant","AI & Data","Conversational AI helper for data queries, reporting and analytics."],["Enterprise-Analytics-AI","AI & Data","Enterprise analytics platform with AI-driven business insights."],["AI-Job-Analytics-System","AI & Data","Job market analytics and insight automation for recruiting."],["Job-Monitoring-Assistant","Automation","Automated job monitoring for pipeline health and alerting."],["Food-Health-APP","Web apps","Nutrition and meal management app for health-focused workflows."],["MERN_WebChatApp","Web apps","Real-time MERN chat app with authentication and messaging."]];
+const SHOT={};/* add real screenshots: SHOT['Dashboard']='/shots/dashboard.png' */
+function thumb(n,c){let s=0;for(const ch of n)s=(s*31+ch.charCodeAt(0))%9973;const r=()=>(s=(s*9301+49297)%233280)/233280,h={'AI & Data':200,Analytics:265,Platforms:30,Automation:160,'Web apps':330}[c]||200,f=`hsl(${h} 90% 72%)`;let m='';
+if(c=='Analytics'||c=='Platforms')for(let i=0;i<9;i++){const v=20+r()*70;m+=`<rect x="${20+i*30}" y="${125-v}" width="18" height="${v}" rx="4" fill="${f}" opacity=".75"/>`}
+else if(c=='Web apps')for(let i=0;i<4;i++)m+=`<rect x="${i%2?140:20}" y="${10+i*28}" width="${90+r()*100}" height="20" rx="10" fill="${f}" opacity=".7"/>`;
+else{const Q=[...Array(10)].map(()=>[20+r()*260,10+r()*110]);Q.forEach((a,i)=>{const b=Q[(i+3)%10];m+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${f}" opacity=".5"/><circle cx="${a[0]}" cy="${a[1]}" r="5" fill="${f}"/>`})}
+return `<div class="th" style="background:linear-gradient(135deg,hsl(${h} 55% 22%),hsl(${(h+60)%360} 50% 10%))">${SHOT[n]?`<img src="${SHOT[n]}" alt="${n} screenshot" loading="lazy">`:`<svg viewBox="0 0 300 130" role="img" aria-label="${n} preview">${m}</svg>`}</div>`}
+const cats=["All",...new Set(P.map(p=>p[1]))];
+function draw(c){$('#projects').innerHTML=P.filter(p=>c=="All"||p[1]==c).map(p=>`<a class="card proj" href="https://github.com/AnuragkGithub/${p[0]}" target="_blank" rel="noreferrer">${thumb(p[0],p[1])}<small>${p[1]}</small><h3>${p[0]}</h3><p>${p[2]}</p><em>View source on GitHub ↗</em></a>`).join('');
+document.querySelectorAll('.proj').forEach(el=>{if(RM)return;el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');el.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})})}
+$('#filters').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i==0}">${c}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.textContent)});
+draw("All");
+const S=[["Languages & web",["TypeScript","JavaScript","Python","Java","C++","HTML5","CSS3"]],["Frontend",["React","Next.js","AngularJS","Vue.js"]],["Backend & APIs",["Node.js","FastAPI","Django REST","Spring Boot","REST APIs"]],["Data & cloud",["MongoDB","PostgreSQL","AWS"]],["AI & machine learning",["Machine Learning","Computer Vision","LLM Workflows","Gemini API"]],["Enterprise & delivery",["ServiceNow","CI/CD","Git/GitHub"]]];
+$('#skillGrid').innerHTML=S.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="chips">${s[1].map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+$('#edu').innerHTML=[["M.E. Computer Science","Thapar Institute of Engineering and Technology, Patiala","Aug 2024 – Aug 2026","CGPA 8.73 / 10"],["B.Tech Information Technology, Honors (Cyber Security)","CHRIST (Deemed to be University), Bangalore","Jun 2019 – Jun 2023","CGPA 8.94 / 10, rank holder of the 2023 batch"]].map(e=>`<div class="card"><small style="color:var(--dim)">${e[2]}</small><h3>${e[0]}</h3><div>${e[1]}</div><div class="gpa">${e[3]}</div></div>`).join('');
+const D=d=>new Date(d+'T00:00:00+05:30'),E=d=>new Date(d+'T23:59:59+05:30'),fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const HK=[
+["DataOps Innovation Hackathon","Hack The Core","2026-11-02","2026-11-07","1–4 members","Work in progress","An AI-driven cybersecurity challenge focused on intelligent security assessment, risk prioritization, automation and actionable security reporting.",["AI agents","Security automation","Risk prioritization","Intelligent reporting"],"₹30,000 prize pool","Organizer updates","https://www.linkedin.com/company/hackthecorein"],
+["HackAaroh: Open Source Sprint","IIIT Kottayam",null,null,"Individual participation","Contributions in progress","An open-source developer sprint where meaningful pull requests, code quality, technical complexity, testing and real-world impact matter.",["Open-source contributions","Code quality","Testing & reliability","Real-world impact"],"Top 20: Zomato gift cards","HackAaroh website","https://hackaaroh-main.vercel.app/"],
+["Codex 48","WeCodeCoders","2026-10-24","2026-11-07","1–4 members","Work in progress","A national-level online hackathon spanning agentic AI, full-stack product engineering and open innovation.",["Agentic AI","Full-stack engineering","Product development","Open innovation"],"PPO and incubation opportunities","Official information group","https://chat.whatsapp.com/LxO4gbDRH1KKjM5KRVPVLw"],
+["CodeVerse India","WeCodeCoders","2026-10-30","2026-11-11","1–4 members","Work in progress","A national-level challenge combining agentic AI, software engineering and full-stack product development.",["Agentic AI engineering","Full-stack development","Intelligent workflows","Product innovation"],"$100 Inkloom AI credits per participant","Official information group","https://chat.whatsapp.com/FPwpl6nyaqOJtP2HTXQjXe"],
+["CodeFrontier Hackathon","HackWithPune","2026-11-05","2026-11-06","1–4 members","Work in progress","An online hackathon focused on agentic AI, full-stack product engineering and open innovation.",["AI-enabled applications","Full-stack products","Open innovation","Rapid prototyping"],"₹30,000 prize pool","Official information group","https://chat.whatsapp.com/IdQJEKGLGSrB5FGpdCAcVQ"],
+["CodeHack India","WeCodeCoders","2026-10-28","2026-11-10","1–4 members","Work in progress","A national-level online hackathon covering agentic AI, full-stack engineering and open-ended software innovation.",["Software development","Agentic AI","Full-stack engineering","Product development"],"$100 AI credits per participant","Official information group","https://chat.whatsapp.com/EvW0hCKaLjQJOvU5x7IzDQ"]];
+const dur=ms=>{const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:`${h}h ${m%60}m`};
+function stat(h){if(!h[2])return['tbc','Dates to be confirmed',0];const n=Date.now(),s=D(h[2]),e=E(h[3]);if(n<s)return['soon','Starts in '+dur(s-n),0];if(n<=e)return['live','Live now, ends in '+dur(e-n),(n-s)/(e-s)*100];return['done','Ended',100]}
+const when=h=>h[2]?`${fmt(D(h[2]))} – ${fmt(E(h[3]))} 2026`:'Schedule to be confirmed';
+let flt='all';
+function drawHK(){const L=HK.map((h,i)=>[h,i,stat(h)]).filter(x=>flt=='all'||x[2][0]==flt);
+$('#hkList').innerHTML=L.map(([h,i,s])=>`<details class="card"><summary><span class="badge ${s[0]}" data-i="${i}">${s[1]}</span><h3>${h[0]}</h3><span style="color:var(--dim)">${h[1]}, ${when(h)}</span>${s[0]=='live'?`<div class="prog" title="${Math.round(s[2])}% elapsed"><i style="width:${s[2]}%"></i></div>`:''}</summary><div class="dbody"><div>${h[6]}</div><div class="chips">${h[7].map(x=>`<span>${x}</span>`).join('')}</div><div><b>Reward:</b> ${h[8]}<br><b>Team:</b> ${h[4]}<br><b>My status:</b> Registered, ${h[5].toLowerCase()}</div><a class="btn" style="justify-self:start" href="${h[10]}" target="_blank" rel="noreferrer">${h[9]} ↗</a></div></details>`).join('')||'<p class="sub">No events in this view.</p>'}
+const F=[['all','All'],['live','Live now'],['soon','Upcoming'],['tbc','To be confirmed']];
+$('#hkFilters').innerHTML=F.map((f,i)=>`<button type="button" data-f="${f[0]}" aria-pressed="${i==0}">${f[1]}</button>`).join('');
+$('#hkFilters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;document.querySelectorAll('#hkFilters button').forEach(x=>x.setAttribute('aria-pressed',x==b));drawHK()});
+const T0=D('2026-10-24'),T1=E('2026-11-11'),pc=d=>Math.min(100,Math.max(0,(d-T0)/(T1-T0)*100));
+$('#gantt').innerHTML=`<div class="rows">${HK.filter(h=>h[2]).map(h=>`<div class="row"><div class="bar" title="${h[0]}" style="left:${pc(D(h[2]))}%;width:${pc(E(h[3]))-pc(D(h[2]))}%">${h[0].split(' ')[0]}</div></div>`).join('')}<div class="today" title="Today" style="left:${pc(new Date())}%"></div></div><div class="axis"><span>24 Oct</span><span>Orange line is today</span><span>11 Nov</span></div>`;
+drawHK();setInterval(()=>document.querySelectorAll('[data-i]').forEach(b=>b.textContent=stat(HK[b.dataset.i])[1]),30000);
+const nLive=HK.filter(h=>stat(h)[0]=='live').length,nSoon=HK.filter(h=>stat(h)[0]=='soon').length;
+$('#hkLine').textContent=`${nLive} live now, ${nSoon} starting soon, 1 awaiting dates. Across agentic AI, security and open source.`;
+const tst=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('anuragkar2503@gmail.com');tst('Email copied')}catch(e){tst('anuragkar2503@gmail.com')}};
+addEventListener('scroll',()=>{$('#bar').style.width=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
+$('#name').innerHTML="Anurag Karmakar".split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(l=>`<span class="l">${l}</span>`).join('')}</span>`).join(' ');
+gsap.registerPlugin(ScrollTrigger);
+const home=$('#top'),hv=$('#hkview');
+function route(){const h=location.hash.slice(1),hk=h=='hackathons';home.hidden=hk;hv.hidden=!hk;document.title=hk?'Hackathons | Anurag Karmakar':'Anurag Karmakar | Software Engineer';const el=h&&document.getElementById(h);if(!hk&&el&&h!='top')el.scrollIntoView();else if(h)scrollTo(0,0);ScrollTrigger.refresh()}
+addEventListener('hashchange',route);route();
+const root=document.documentElement,tb=$('#theme'),lab=()=>tb.textContent=root.dataset.theme=='light'?'Dark':'Light';lab();
+tb.onclick=()=>{const n=root.dataset.theme=='light'?'dark':'light';root.dataset.theme=n;try{localStorage.setItem('t',n)}catch(e){}lab();window.recolor&&recolor()};
+$('.marq div').innerHTML=[0,1].map(()=>['TypeScript','ServiceNow','Next.js','Spring Boot','LLM Workflows','Vue.js','FastAPI','CI/CD','Computer Vision','PostgreSQL'].map(x=>`<span>${x}</span>`).join('')).join('');
+const RESUME='';/* set to your PDF path, e.g. '/Anurag-Karmakar-Resume.pdf' */if(RESUME){const a=$('#resume');a.href=RESUME;a.hidden=false}
+addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+$('#cf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),a=document.createElement('a');a.href='mailto:anuragkar2503@gmail.com?subject='+encodeURIComponent('Portfolio message from '+f.get('n'))+'&body='+encodeURIComponent(f.get('m')+'\n\n'+f.get('n')+' ('+f.get('e')+')');a.click();tst('Opening your email app')};
+if(!RM){gsap.from('.l',{yPercent:110,rotateX:-80,opacity:0,duration:1.1,stagger:.04,ease:'power4.out',delay:.2});gsap.from('.lede,.hero .btns',{y:24,opacity:0,duration:.9,stagger:.15,delay:1})}
+try{
+const c=$('#gl'),r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=9;
+const g=new THREE.Group();s.add(g);
+const N=innerWidth<700?110:210,V=[];
+for(let i=0;i<N;i++){const t=Math.random()*6.283,p=Math.acos(2*Math.random()-1),R=3.2+Math.random()*1.7;V.push(new THREE.Vector3(R*Math.sin(p)*Math.cos(t),R*Math.sin(p)*Math.sin(t),R*Math.cos(p)))}
+g.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(V),new THREE.PointsMaterial({color:0x4cc9f0,size:.08})));
+const L=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(V[i].distanceTo(V[j])<1.45)L.push(V[i],V[j]);
+g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(L),new THREE.LineBasicMaterial({color:0x4cc9f0,transparent:true,opacity:.2})));
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,1),new THREE.MeshBasicMaterial({color:0xffb86b,wireframe:true,transparent:true,opacity:.6}));g.add(core);
+let mx=0,my=0,wide=true;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();wide=innerWidth>900;g.position.x=wide?2.8:0}
+size();addEventListener('resize',size);
+if(!RM){const tl={trigger:document.body,start:'top top',end:'bottom bottom',scrub:1};
+gsap.to(g.rotation,{y:Math.PI*2,scrollTrigger:tl});gsap.to(cam.position,{z:12,scrollTrigger:tl});
+gsap.to(core.scale,{x:1.5,y:1.5,z:1.5,scrollTrigger:tl});}
+window.recolor=()=>{const l=document.documentElement.dataset.theme=='light',a=l?0x0b6fa4:0x4cc9f0;g.children[0].material.color.set(a);g.children[1].material.color.set(a);g.children[2].material.color.set(l?0xb45309:0xffb86b)};recolor();
+(function loop(t){requestAnimationFrame(loop);const k=RM?0:t*.0002;core.rotation.set(k*2,k*3,0);g.rotation.x+=((my*.6)-g.rotation.x)*.05;cam.position.x+=((mx*1.4)-cam.position.x)*.05;cam.lookAt(0,0,0);r.render(s,cam)})(0);
+}catch(e){console.warn('3D scene unavailable',e)}
+</script>
+</body>
+</html>
