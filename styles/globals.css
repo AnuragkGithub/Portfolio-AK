@@ -1,32 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
 :root {
-  --bg: #050509;
-  --bg-gradient: linear-gradient(135deg, #020206 0%, #090a12 100%);
-  --panel: rgba(255, 255, 255, 0.06);
-  --panel-strong: rgba(255, 255, 255, 0.12);
-  --surface: rgba(255, 255, 255, 0.06);
-  --surface-soft: rgba(255, 255, 255, 0.03);
-  --glass: rgba(255, 255, 255, 0.08);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #eef2ff;
-  --text-muted: rgba(238, 242, 255, 0.72);
-  --accent: #f59e0b;
-  --accent-strong: #fb923c;
-  --accent-soft: #fbbf24;
-  --accent-warm: #fb923c;
-  --shadow: 0 35px 100px rgba(0, 0, 0, 0.45);
-  --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.18);
-  --stroke: rgba(255, 255, 255, 0.06);
-  --card-bg: rgba(255, 255, 255, 0.04);
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #f1f0e9;
+  --bg-gradient: #f1f0e9;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: #ffffff;
+  --surface: rgba(255, 255, 255, 0.58);
+  --surface-soft: rgba(24, 32, 46, 0.035);
+  --glass: rgba(255, 255, 255, 0.7);
+  --border: rgba(24, 32, 46, 0.16);
+  --border-strong: rgba(24, 32, 46, 0.3);
+  --text: #18202e;
+  --text-muted: #586274;
+  --accent: #3158e8;
+  --accent-strong: #187f75;
+  --accent-soft: #bfdc58;
+  --accent-warm: #187f75;
+  --shadow: 0 28px 80px rgba(24, 32, 46, 0.12);
+  --shadow-soft: 0 10px 28px rgba(24, 32, 46, 0.07);
+  --stroke: rgba(24, 32, 46, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --font-sans: "Instrument Sans", "Avenir Next", ui-sans-serif, sans-serif;
+  --font-display: "Bricolage Grotesque", "Avenir Next", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
   --bg-primary: var(--bg);
   --text-primary: var(--text);
   --text-secondary: var(--text-muted);
   --border-color: var(--border);
-  --border-hover: rgba(245, 158, 11, 0.28);
-  --accent-glow: 0 12px 30px rgba(245, 158, 11, 0.18);
+  --border-hover: rgba(49, 88, 232, 0.34);
+  --accent-glow: 0 12px 30px rgba(49, 88, 232, 0.17);
   --accent-secondary: var(--text-muted);
-  --tag-bg: rgba(255, 255, 255, 0.08);
+  --tag-bg: rgba(24, 32, 46, 0.055);
   --tag-text: var(--text-muted);
 }
 
@@ -86,81 +90,132 @@ video {
 }
 
 body.app.cyber {
-  --bg: #050509;
-  --bg-gradient: linear-gradient(135deg, #020206 0%, #0f1222 100%);
-  --panel: rgba(255, 255, 255, 0.05);
-  --panel-strong: rgba(255, 255, 255, 0.12);
-  --text: #f3f4ff;
-  --text-muted: rgba(243, 244, 255, 0.72);
-  --border: rgba(245, 158, 11, 0.28);
-  --accent: #f59e0b;
-  --accent-strong: #fb923c;
-  --accent-soft: #fbbf24;
-  --accent-warm: #fb923c;
-  --shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --bg-primary: var(--bg);
-  --text-primary: var(--text);
-  --text-secondary: var(--text-muted);
-  --border-color: var(--border);
-  --border-hover: rgba(245, 158, 11, 0.3);
-  --accent-glow: 0 12px 30px rgba(245, 158, 11, 0.2);
-  --accent-secondary: rgba(243, 244, 255, 0.72);
-  --tag-bg: rgba(255, 255, 255, 0.06);
-  --tag-text: rgba(243, 244, 255, 0.72);
+  --bg: #f1f0e9;
+  --bg-gradient: #f1f0e9;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: #ffffff;
+  --surface: rgba(255, 255, 255, 0.58);
+  --surface-soft: rgba(24, 32, 46, 0.035);
+  --text: #18202e;
+  --text-muted: #586274;
+  --border: rgba(24, 32, 46, 0.16);
+  --accent: #3158e8;
+  --accent-strong: #187f75;
+  --accent-soft: #bfdc58;
+  --accent-warm: #187f75;
+  --shadow: 0 28px 80px rgba(24, 32, 46, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --border-hover: rgba(49, 88, 232, 0.34);
+  --accent-glow: 0 12px 30px rgba(49, 88, 232, 0.17);
+  --tag-bg: rgba(24, 32, 46, 0.055);
+  --tag-text: #586274;
+  --section-hero: #202a40;
+  --section-about: #dce8d9;
+  --section-experience: #142b2b;
+  --section-projects: #f1f0e9;
+  --section-tech: #3158e8;
+  --section-contact: #15564c;
+  --section-experience-text: #f2f5f2;
+  --section-experience-muted: #b9cbc5;
+  --section-experience-panel: rgba(255, 255, 255, 0.055);
+  --section-experience-border: rgba(226, 243, 235, 0.18);
+  --section-tech-text: #f5f7ff;
+  --section-tech-muted: #d6defb;
+  --section-tech-panel: rgba(10, 29, 117, 0.23);
+  --section-tech-border: rgba(255, 255, 255, 0.25);
+  --section-contact-text: #f2f8f4;
+  --section-contact-muted: #c7ded6;
+  --section-contact-panel: rgba(1, 35, 30, 0.18);
+  --section-contact-border: rgba(233, 255, 246, 0.22);
 }
 
 body.app.dark {
-  --bg: #05060e;
-  --bg-gradient: linear-gradient(135deg, #05060e 0%, #0d1322 100%);
-  --panel: rgba(15, 23, 42, 0.78);
-  --panel-strong: rgba(255, 255, 255, 0.08);
-  --surface: rgba(15, 23, 42, 0.62);
-  --surface-soft: rgba(15, 23, 42, 0.35);
-  --glass: rgba(255, 255, 255, 0.06);
-  --border: rgba(255, 255, 255, 0.12);
-  --text: #f8fafc;
-  --text-muted: rgba(248, 250, 252, 0.72);
-  --accent: #f59e0b;
-  --accent-strong: #fb923c;
-  --accent-soft: #fbbf24;
-  --accent-warm: #fb923c;
-  --shadow: 0 35px 100px rgba(0, 0, 0, 0.6);
-  --card-bg: rgba(255, 255, 255, 0.05);
+  --bg: #111722;
+  --bg-gradient: #111722;
+  --panel: rgba(25, 34, 48, 0.82);
+  --panel-strong: #202c3c;
+  --surface: rgba(25, 34, 48, 0.72);
+  --surface-soft: rgba(255, 255, 255, 0.035);
+  --glass: rgba(25, 34, 48, 0.82);
+  --border: rgba(231, 237, 246, 0.15);
+  --text: #edf1f7;
+  --text-muted: #aab4c2;
+  --accent: #8da4ff;
+  --accent-strong: #63d0bc;
+  --accent-soft: #d3e977;
+  --accent-warm: #63d0bc;
+  --shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+  --card-bg: rgba(25, 34, 48, 0.82);
   --bg-primary: var(--bg);
   --text-primary: var(--text);
   --text-secondary: var(--text-muted);
   --border-color: var(--border);
-  --border-hover: rgba(245, 158, 11, 0.28);
-  --accent-glow: 0 12px 30px rgba(245, 158, 11, 0.18);
-  --accent-secondary: rgba(248, 250, 252, 0.72);
-  --tag-bg: rgba(255, 255, 255, 0.06);
-  --tag-text: rgba(248, 250, 252, 0.72);
+  --border-hover: rgba(141, 164, 255, 0.38);
+  --accent-glow: 0 12px 30px rgba(141, 164, 255, 0.18);
+  --accent-secondary: #aab4c2;
+  --tag-bg: rgba(255, 255, 255, 0.07);
+  --tag-text: #aab4c2;
+  --section-hero: #101722;
+  --section-about: #1b2a32;
+  --section-experience: #0e191f;
+  --section-projects: #141b26;
+  --section-tech: #243b92;
+  --section-contact: #10473f;
+  --section-experience-text: #edf1f7;
+  --section-experience-muted: #aab4c2;
+  --section-experience-panel: rgba(255, 255, 255, 0.04);
+  --section-experience-border: rgba(231, 237, 246, 0.14);
+  --section-tech-text: #f5f7ff;
+  --section-tech-muted: #d6defb;
+  --section-tech-panel: rgba(10, 25, 83, 0.28);
+  --section-tech-border: rgba(255, 255, 255, 0.2);
+  --section-contact-text: #f2f8f4;
+  --section-contact-muted: #c7ded6;
+  --section-contact-panel: rgba(1, 35, 30, 0.18);
+  --section-contact-border: rgba(233, 255, 246, 0.17);
 }
 
 body.app.light {
-  --bg: #f4f6fb;
-  --bg-gradient: linear-gradient(135deg, #edf2ff 0%, #e2e8f0 100%);
-  --panel: rgba(255, 255, 255, 0.94);
-  --panel-strong: rgba(255, 255, 255, 0.98);
-  --text: #0f172a;
-  --text-muted: rgba(15, 23, 42, 0.68);
-  --border: rgba(15, 23, 42, 0.12);
-  --accent: #c2410c;
-  --accent-strong: #ea580c;
-  --accent-soft: #f59e0b;
-  --accent-warm: #ea580c;
-  --shadow: 0 35px 100px rgba(15, 23, 42, 0.18);
-  --card-bg: rgba(255, 255, 255, 0.95);
+  --bg: #fbfaf6;
+  --bg-gradient: #fbfaf6;
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-strong: #ffffff;
+  --text: #18202e;
+  --text-muted: #586274;
+  --border: rgba(24, 32, 46, 0.14);
+  --accent: #234bd0;
+  --accent-strong: #13776e;
+  --accent-soft: #b5d34a;
+  --accent-warm: #13776e;
+  --shadow: 0 28px 80px rgba(24, 32, 46, 0.09);
+  --card-bg: rgba(255, 255, 255, 0.9);
   --bg-primary: var(--bg);
   --text-primary: var(--text);
   --text-secondary: var(--text-muted);
   --border-color: var(--border);
-  --border-hover: rgba(194, 65, 12, 0.22);
-  --accent-glow: 0 12px 30px rgba(194, 65, 12, 0.16);
-  --accent-secondary: rgba(15, 23, 42, 0.72);
-  --tag-bg: rgba(15, 23, 42, 0.08);
-  --tag-text: rgba(15, 23, 42, 0.72);
+  --border-hover: rgba(35, 75, 208, 0.28);
+  --accent-glow: 0 12px 30px rgba(35, 75, 208, 0.14);
+  --accent-secondary: #586274;
+  --tag-bg: rgba(24, 32, 46, 0.05);
+  --tag-text: #586274;
+  --section-hero: #e5e4d9;
+  --section-about: #d5e8dc;
+  --section-experience: #1a3030;
+  --section-projects: #fbfaf6;
+  --section-tech: #284bcf;
+  --section-contact: #135c51;
+  --section-experience-text: #f2f5f2;
+  --section-experience-muted: #b9cbc5;
+  --section-experience-panel: rgba(255, 255, 255, 0.055);
+  --section-experience-border: rgba(226, 243, 235, 0.18);
+  --section-tech-text: #f5f7ff;
+  --section-tech-muted: #d6defb;
+  --section-tech-panel: rgba(10, 29, 117, 0.23);
+  --section-tech-border: rgba(255, 255, 255, 0.25);
+  --section-contact-text: #f2f8f4;
+  --section-contact-muted: #c7ded6;
+  --section-contact-panel: rgba(1, 35, 30, 0.18);
+  --section-contact-border: rgba(233, 255, 246, 0.22);
 }
 
 body.app.light .navbar {
@@ -181,8 +236,8 @@ body.app.dark .navbar {
 }
 
 body.app.cyber .navbar {
-  background: rgba(7, 7, 10, 0.92);
-  border-color: rgba(245, 158, 11, 0.25);
+  background: var(--panel);
+  border-color: var(--border-strong);
 }
 
 :focus-visible {
@@ -295,4 +350,500 @@ body.light .hackathonsPage .comingSoonPanel p { color: #4b5563; }
 @media (prefers-reduced-motion: reduce) {
   .global3DBackground { opacity: .35; }
   *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+body.app {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px),
+    radial-gradient(rgba(24, 32, 46, 0.13) 0.55px, transparent 0.7px);
+  background-size: 48px 48px, 48px 48px, 5px 5px;
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.3) 74%, transparent 100%);
+}
+
+.app-shell .global3DBackground { opacity: 0.46; }
+body.app.dark .global3DBackground { opacity: 0.7; }
+body.app.light .global3DBackground { opacity: 0.4; }
+body.app.cyber .global3DBackground { opacity: 0.46; }
+
+body.app .navbar {
+  top: max(18px, env(safe-area-inset-top));
+  width: min(1240px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 22px;
+  padding: 10px 12px 10px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 8px 30px rgba(24, 32, 46, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brandMark span,
+.focusPanelHeader,
+.focusIndex,
+.focusPanelFooter,
+.heroScrollCue,
+.cardLabel,
+.sectionEyebrow {
+  font-family: var(--font-mono);
+}
+
+.brandMark span {
+  color: var(--text-muted);
+  font-size: 0.59rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+body.app .navbar .links { gap: clamp(10px, 2vw, 28px); }
+body.app .navbar .links button,
+body.app .navbar .links a {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+body.app .navbar .links button:hover,
+body.app .navbar .links a:hover { color: var(--accent); }
+
+body.app .navbar .modeButton {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+body.app .heroSplitStage {
+  height: auto;
+  min-height: 100svh;
+  overflow: clip;
+  background-color: var(--section-hero);
+  background-image:
+    linear-gradient(color-mix(in srgb, #fff 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, #fff 5%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+body.app .heroSplitPin {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  align-items: flex-start;
+  padding: 184px clamp(28px, 7vw, 112px) 64px;
+}
+
+body.app .heroGridTexture {
+  opacity: 0.2;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to right, #000, transparent 95%);
+}
+
+body.app .heroSplitLayout {
+  width: min(100%, 1240px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.82fr);
+  gap: clamp(30px, 6vw, 90px);
+}
+
+body.app .heroSplitCopy,
+body.app .heroPhotoGallery {
+  width: auto;
+  min-width: 0;
+  flex: initial;
+  opacity: 1;
+  transform: none;
+}
+
+body.app .heroSplitInner { max-width: 700px; }
+body.app .heroSplitStage { --text: #f2f4fa; --text-muted: #c0c9d8; --panel: rgba(255, 255, 255, 0.075); --border: rgba(255, 255, 255, 0.2); --border-strong: rgba(255, 255, 255, 0.32); }
+body.app .heroSplitStage .name-container,
+body.app .heroSplitStage .heroAbout h2 { color: var(--text); }
+body.app .heroSplitStage .secondary-btn { color: var(--text); }
+body.app .heroSplitStage .focusPanel { background: rgba(247, 248, 241, 0.96); color: #18202e; }
+body.app .heroSplitStage .focusPanel { --text: #18202e; --text-muted: #586274; --border: rgba(24, 32, 46, 0.16); --panel: rgba(255, 255, 255, 0.5); --panel-strong: #fff; --surface-soft: rgba(24, 32, 46, 0.04); }
+body.app .badge {
+  padding: 8px 11px;
+  margin-bottom: 28px;
+  border-color: var(--border-strong);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.035em;
+}
+body.app .badge-dot { background: var(--accent-strong); box-shadow: none; }
+
+body.app .name-container {
+  display: grid;
+  gap: 0;
+  margin-bottom: 28px;
+  font-family: var(--font-display);
+  font-size: 74px;
+  font-weight: 800;
+  line-height: 0.9;
+}
+body.app .name-word { display: block; }
+body.app .name-surname { color: var(--accent); }
+
+body.app .heroAbout {
+  max-width: 600px;
+  padding: 0;
+  margin-bottom: 24px;
+  border: 0;
+  border-radius: 0;
+  border-left: 3px solid var(--accent-soft);
+  padding-left: 18px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body.app .heroAbout:hover { transform: none; background: transparent; box-shadow: none; }
+body.app .heroAbout h2 {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+body.app .heroAbout p { color: var(--text-muted); font-size: 1rem; }
+body.app .heroSplitButtons { gap: 10px; }
+body.app .primary-btn,
+body.app .secondary-btn {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 4px;
+}
+body.app .primary-btn {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+body.app .secondary-btn { border-color: var(--border-strong); background: transparent; }
+
+body.app .focusPanel {
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: 14px 14px 0 color-mix(in srgb, var(--accent) 13%, transparent);
+  animation: focusPanelEnter 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+body.app .focusPanelHeader,
+body.app .focusPanelFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.63rem;
+  letter-spacing: 0.06em;
+}
+body.app .focusPanelHeader { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); }
+body.app .focusTabs { display: flex; gap: 6px; padding: 14px 20px 0; }
+body.app .focusTab {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+body.app .focusTab:hover,
+body.app .focusTab.active { border-color: var(--border); background: var(--surface-soft); color: var(--text); }
+body.app .focusTab.active { box-shadow: inset 0 -2px var(--accent); }
+body.app .focusReadout { min-height: 250px; padding: 34px 24px 30px; animation: focusReadoutEnter 250ms ease both; }
+body.app .focusIndex { color: var(--accent-strong); font-size: 0.63rem; letter-spacing: 0.08em; }
+body.app .focusReadout h2 {
+  max-width: 12ch;
+  margin: 18px 0 12px;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1.02;
+}
+body.app .focusReadout p { max-width: 36ch; color: var(--text-muted); font-size: 0.93rem; line-height: 1.65; }
+body.app .focusTools { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+body.app .focusTools span {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+body.app .focusPanelFooter { min-height: 46px; padding: 0 20px; border-top: 1px solid var(--border); }
+body.app .focusSignal { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-strong); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-strong) 15%, transparent); }
+body.app .focusPanelFooter span:nth-child(2) { margin-right: auto; }
+body.app .heroScrollCue { color: var(--text-muted); font-size: 0.62rem; letter-spacing: 0.08em; }
+body.app .scrollCueLine { background: var(--accent); }
+
+body.app .aboutCard,
+body.app .technicalItem,
+body.app .expCard,
+body.app .skillGroup,
+body.app .projectCard,
+body.app .contactCard {
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+body.app .about { min-height: 0; background: var(--section-about); }
+body.app .experience {
+  min-height: 0;
+  background: var(--section-experience);
+  color: var(--section-experience-text);
+  --text: var(--section-experience-text);
+  --text-muted: var(--section-experience-muted);
+  --panel: var(--section-experience-panel);
+  --border: var(--section-experience-border);
+  --shadow-soft: none;
+}
+body.app .projectSection {
+  min-height: 0;
+  background: var(--section-projects);
+  color: var(--text);
+  --panel: color-mix(in srgb, var(--section-projects) 88%, #fff);
+  --panel-strong: #fff;
+}
+body.app.dark .projectSection { --panel-strong: #202c3c; }
+body.app .tech-section {
+  min-height: 0;
+  background: var(--section-tech);
+  color: var(--section-tech-text);
+  --text: var(--section-tech-text);
+  --text-muted: var(--section-tech-muted);
+  --panel: var(--section-tech-panel);
+  --border: var(--section-tech-border);
+  --shadow-soft: none;
+}
+body.app .contact {
+  min-height: 0;
+  background: var(--section-contact);
+  color: var(--section-contact-text);
+  --text: var(--section-contact-text);
+  --text-muted: var(--section-contact-muted);
+  --panel: var(--section-contact-panel);
+  --border: var(--section-contact-border);
+  --shadow-soft: none;
+}
+body.app .about,
+body.app .experience,
+body.app .projectSection,
+body.app .tech-section,
+body.app .contact {
+  background-image: radial-gradient(color-mix(in srgb, currentColor 10%, transparent) 0.55px, transparent 0.7px);
+  background-size: 5px 5px;
+}
+body.app .heroSplitStage { background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); }
+body.app .aboutHeader h2,
+body.app .aboutHeader p { color: #18202e; }
+body.app .experience .tag,
+body.app .tech-section .label { color: var(--accent-soft); }
+body.app .tech-section .skillGroup:hover { background: color-mix(in srgb, var(--panel) 75%, #fff 10%); }
+body.app .contact .contactCard { border-color: var(--section-contact-border); }
+body.app .contact .contactList a { background: var(--section-contact-panel); }
+body.app .projectCard { border-color: var(--border); }
+body.app .projectHeader > span,
+body.app .technicalLabel { font-family: var(--font-mono); }
+body.app .projectHeader > span { color: var(--accent-strong); }
+body.app .my-work-title,
+body.app .experienceHeader h2,
+body.app .aboutHeader h2,
+body.app .tech-section h2,
+body.app .contact h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+body.app .projectSearch {
+  width: min(100%, 420px);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 18px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text-muted);
+}
+body.app .projectSearch > span { color: var(--accent); font-size: 1.35rem; line-height: 1; }
+body.app .projectSearch input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+}
+body.app .projectSearch input::placeholder { color: var(--text-muted); opacity: 0.8; }
+body.app .projectSearch button { border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 0.75rem; }
+body.app .projectCount { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.07em; }
+body.app .projectEmpty { grid-column: 1 / -1; padding: 30px; border: 1px dashed var(--border-strong); color: var(--text-muted); text-align: center; }
+
+body.app .hackathonsPage {
+  --h-bg: var(--bg);
+  --h-panel: var(--panel);
+  --h-border: var(--border);
+  --h-text: var(--text);
+  --h-muted: var(--text-muted);
+  background: transparent !important;
+  color: var(--text);
+}
+body.app .hackathonsPage .pageGrid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px);
+}
+body.app .hackathonsPage .ambientOne { background: var(--accent) !important; }
+body.app .hackathonsPage .ambientTwo { background: var(--accent-strong) !important; }
+body.app .hackathonsPage .heroEyebrow,
+body.app .hackathonsPage .statCard,
+body.app .hackathonsPage .eventCard,
+body.app .hackathonsPage .comingSoonPanel {
+  border-color: var(--border);
+  background: var(--panel);
+  box-shadow: none;
+}
+body.app .hackathonsPage .ambient,
+body.app .hackathonsPage .heroOrb { display: none; }
+body.app .hackathonsPage .heroAccent {
+  color: var(--accent);
+  text-shadow: none;
+}
+body.app .hackathonsPage .heroDescription,
+body.app .hackathonsPage .sectionHeading p { color: var(--text-muted); }
+body.app .hackathonsPage .liveDot,
+body.app .hackathonsPage .registeredBadge > span {
+  background: var(--accent-strong);
+  box-shadow: none;
+}
+body.app .hackathonsPage .exploreButton {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--text);
+}
+body.app .hackathonsPage .exploreButton:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+body.app .hackathonsPage .exploreButton span,
+body.app .hackathonsPage .resultsLine strong { color: var(--accent-soft); }
+body.app .hackathonsPage .eventCard,
+body.app .hackathonsPage .statCard,
+body.app .hackathonsPage .heroEyebrow { border-radius: 6px; }
+body.app .hackathonsPage .eventVisual {
+  border-radius: 4px;
+  background: var(--surface-soft);
+}
+body.app .hackathonsPage .visualCore {
+  border-radius: 4px;
+  background: var(--panel-strong);
+}
+body.app .hackathonsPage .registeredBadge {
+  border-color: color-mix(in srgb, var(--accent-strong) 35%, transparent);
+  background: color-mix(in srgb, var(--accent-strong) 10%, transparent);
+  color: var(--accent-strong);
+}
+body.app .hackathonsPage .progressPulse { color: var(--accent-strong); }
+body.app .hackathonsPage .filterBar button.filterActive {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+@keyframes focusPanelEnter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes focusReadoutEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  body.app .heroSplitPin { padding: 148px 6vw 60px; }
+  body.app .heroSplitLayout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  body.app .heroSplitInner { max-width: 720px; }
+  body.app .heroPhotoGallery { justify-self: end; width: min(100%, 580px); }
+  body.app .heroScrollCue { display: none; }
+  body.app .my-work-title { font-size: 52px; }
+}
+
+@media (max-width: 680px) {
+  body.app .navbar {
+    top: max(8px, env(safe-area-inset-top));
+    width: calc(100% - 20px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 8px;
+    padding: 8px;
+    border-radius: 6px;
+  }
+  body.app .brandMark { font-size: 0.95rem; }
+  body.app .brandMark span { display: none; }
+  body.app .navbar .links { order: 3; width: 100%; justify-content: space-between; gap: 5px; }
+  body.app .navbar .links button,
+  body.app .navbar .links a { font-size: 0.72rem; }
+  body.app .navbar .modeButton { min-height: 34px; padding-inline: 8px; font-size: 0.62rem; }
+  body.app .heroSplitPin { padding: 126px 20px 42px; }
+  body.app .heroSplitLayout { gap: 26px; }
+  body.app .name-container { font-size: 48px; }
+  body.app .focusPanelHeader { padding: 15px; }
+  body.app .focusTabs { padding: 12px 12px 0; }
+  body.app .focusReadout { min-height: 210px; padding: 28px 16px 24px; }
+  body.app .focusReadout h2 { font-size: 1.9rem; }
+  body.app .focusPanelFooter { padding-inline: 14px; font-size: 0.56rem; }
+  body.app .heroSplitButtons { width: 100%; }
+  body.app .heroSplitStage .heroSplitButtons button { flex: 1 1 calc(50% - 6px) !important; }
+  body.app .my-work-title { font-size: 38px; }
+}
+
+@media (max-width: 400px) {
+  body.app .navbar .links { gap: 4px; }
+  body.app .navbar .links button,
+  body.app .navbar .links a { font-size: 0.62rem; }
+  body.app .name-container { font-size: 40px; }
+  body.app .focusTab { padding-inline: 8px; font-size: 0.72rem; }
+  body.app .my-work-title { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.app .focusPanel,
+  body.app .focusReadout { animation: none; }
 }

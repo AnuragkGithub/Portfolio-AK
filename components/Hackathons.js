@@ -9,11 +9,12 @@ const events = [
     organizer: "Hack The Core",
     category: "Cybersecurity",
     icon: "◈",
-    accent: "#f59e0b",
+    accent: "#3158e8",
     dates: "02–07 NOV 2026",
+    startDate: "2026-11-02",
+    endDate: "2026-11-07",
     team: "1–4 members",
     status: "Registered",
-    progress: "Work in progress",
     description:
       "An AI-driven cybersecurity challenge focused on intelligent security assessment, risk prioritization, automation, and actionable security reporting.",
     focus: [
@@ -37,11 +38,10 @@ const events = [
     organizer: "IIIT Kottayam",
     category: "Open Source",
     icon: "</>",
-    accent: "#fb923c",
+    accent: "#187f75",
     dates: "Schedule to be confirmed",
     team: "Individual participation",
     status: "Registered",
-    progress: "Contributions in progress",
     description:
       "An open-source developer sprint where meaningful pull requests, code quality, technical complexity, testing, and real-world impact matter.",
     focus: [
@@ -65,11 +65,12 @@ const events = [
     organizer: "WeCodeCoders",
     category: "Full Stack & AI",
     icon: "{ }",
-    accent: "#fbbf24",
+    accent: "#a0bd3e",
     dates: "24 OCT – 07 NOV 2026",
+    startDate: "2026-10-24",
+    endDate: "2026-11-07",
     team: "1–4 members",
     status: "Registered",
-    progress: "Work in progress",
     description:
       "A national-level, online hackathon spanning agentic AI, full-stack product engineering, and open innovation.",
     focus: [
@@ -93,11 +94,12 @@ const events = [
     organizer: "WeCodeCoders",
     category: "Agentic AI",
     icon: "⌘",
-    accent: "#ea580c",
+    accent: "#258c7b",
     dates: "30 OCT – 11 NOV 2026",
+    startDate: "2026-10-30",
+    endDate: "2026-11-11",
     team: "1–4 members",
     status: "Registered",
-    progress: "Work in progress",
     description:
       "A national-level challenge combining agentic AI, software engineering, and full-stack product development.",
     focus: [
@@ -121,11 +123,12 @@ const events = [
     organizer: "HackWithPune",
     category: "Full Stack & AI",
     icon: "⌬",
-    accent: "#f97316",
+    accent: "#5268c9",
     dates: "05–06 NOV 2026",
+    startDate: "2026-11-05",
+    endDate: "2026-11-06",
     team: "1–4 members",
     status: "Registered",
-    progress: "Work in progress",
     description:
       "An online hackathon focused on agentic AI, full-stack product engineering, and open innovation.",
     focus: [
@@ -149,11 +152,12 @@ const events = [
     organizer: "WeCodeCoders",
     category: "Software Development",
     icon: "01",
-    accent: "#d97706",
+    accent: "#4b8e67",
     dates: "28 OCT – 10 NOV 2026",
+    startDate: "2026-10-28",
+    endDate: "2026-11-10",
     team: "1–4 members",
     status: "Registered",
-    progress: "Work in progress",
     description:
       "A national-level online hackathon covering agentic AI, full-stack engineering, and open-ended software innovation.",
     focus: [
@@ -181,6 +185,24 @@ const filters = [
   "Software Development",
 ];
 
+function getEventPhase(event) {
+  if (!event.startDate || !event.endDate) {
+    return { state: "pending", label: "Schedule to be confirmed", tag: "PENDING" };
+  }
+
+  const startsAt = new Date(`${event.startDate}T00:00:00+05:30`);
+  const endsAt = new Date(`${event.endDate}T23:59:59+05:30`);
+  const now = Date.now();
+
+  if (now < startsAt.getTime()) {
+    return { state: "upcoming", label: "Upcoming event", tag: "UPCOMING" };
+  }
+  if (now <= endsAt.getTime()) {
+    return { state: "live", label: "Event is live", tag: "LIVE" };
+  }
+  return { state: "past", label: "Event concluded", tag: "CONCLUDED" };
+}
+
 export default function Hackathons({ mode = "cyber", setMode = () => {} }) {
   const [activeFilter, setActiveFilter] = useState("All");
   const [expandedEvent, setExpandedEvent] = useState(null);
@@ -190,6 +212,11 @@ export default function Hackathons({ mode = "cyber", setMode = () => {} }) {
 
     return events.filter((event) => event.category === activeFilter);
   }, [activeFilter]);
+  const phaseCounts = events.reduce((counts, event) => {
+    const { state } = getEventPhase(event);
+    counts[state] += 1;
+    return counts;
+  }, { pending: 0, upcoming: 0, live: 0, past: 0 });
 
   return (
     <main className="hackathonsPage">
@@ -200,9 +227,9 @@ export default function Hackathons({ mode = "cyber", setMode = () => {} }) {
         type="button"
         className="globalThemeToggle"
         onClick={() => setMode(mode === "cyber" ? "dark" : mode === "dark" ? "light" : "cyber")}
-        aria-label={`Current theme ${mode}. Switch theme`}
+        aria-label={`Current theme ${mode === "cyber" ? "Studio" : mode === "dark" ? "Night" : "Paper"}. Switch theme`}
       >
-        {mode === "cyber" ? "Cyber Mode" : mode === "dark" ? "Dark Mode" : "Light Mode"}
+        {mode === "cyber" ? "Studio" : mode === "dark" ? "Night" : "Paper"}
         <span aria-hidden="true"> ↗</span>
       </button>
 
@@ -237,7 +264,7 @@ export default function Hackathons({ mode = "cyber", setMode = () => {} }) {
 
           <div className="statCard">
             <span className="statNumber">06</span>
-            <span className="statLabel">BUILDING JOURNEY</span>
+            <span className="statLabel">EVENT ARCHIVE</span>
           </div>
 
           <div className="statCard">
@@ -286,8 +313,8 @@ export default function Hackathons({ mode = "cyber", setMode = () => {} }) {
           </div>
 
           <p>
-            Six events. Multiple technology domains. A work-in-progress
-            journey with project showcases coming soon.
+            An event archive spanning cybersecurity, open source, full-stack
+            engineering, and applied AI.
           </p>
         </div>
 
@@ -309,14 +336,13 @@ export default function Hackathons({ mode = "cyber", setMode = () => {} }) {
           <span>
             DISPLAYING <strong>{String(filteredEvents.length).padStart(2, "0")}</strong> EVENTS
           </span>
-          <span>
-            <span className="liveDot" /> ALL PROJECTS IN PROGRESS
-          </span>
+            <span>{phaseCounts.past} CONCLUDED · {phaseCounts.pending} DATES TBC</span>
         </div>
 
         <div className="eventGrid">
           {filteredEvents.map((event, index) => {
             const isExpanded = expandedEvent === event.id;
+            const phase = getEventPhase(event);
 
             return (
               <article
@@ -362,10 +388,10 @@ export default function Hackathons({ mode = "cyber", setMode = () => {} }) {
                   <div className="progressPanel">
                     <div className="progressHeader">
                       <span className="progressDot" />
-                      <span>{event.progress}</span>
-                      <span className="progressPulse">ACTIVE</span>
+                      <span>{phase.label}</span>
+                      <span className={`progressPulse ${phase.state}`}>{phase.tag}</span>
                     </div>
-                    <p>Project showcase coming soon.</p>
+                    <p>{phase.state === "past" ? "No project result is listed." : phase.state === "pending" ? "The event schedule is not confirmed." : "Event details and project updates."}</p>
                   </div>
 
                   {isExpanded && (
@@ -421,18 +447,6 @@ export default function Hackathons({ mode = "cyber", setMode = () => {} }) {
           })}
         </div>
 
-        <div className="comingSoonPanel">
-          <div className="comingSoonIcon">+</div>
-          <div>
-            <span className="sectionEyebrow">THE JOURNEY CONTINUES</span>
-            <h3>More builds. More challenges. More to come.</h3>
-            <p>
-              Additional hackathons, project details, repository links,
-              demos, and final outcomes will be added as the journey progresses.
-            </p>
-          </div>
-          <span className="comingSoonStamp">UPDATING</span>
-        </div>
       </section>
 
       <footer className="hackFooter">

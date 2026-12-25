@@ -62,8 +62,8 @@ function About() {
       items: "Machine Learning, Computer Vision, AI integrations, LLM workflows, Gemini API",
     },
     {
-      title: "AI-ASSISTED DEVELOPMENT",
-      items: "Vibe coding, prompt-driven development, rapid prototyping, AI-assisted engineering",
+      title: "ENGINEERING PRACTICE",
+      items: "Automated testing, REST API integration, CI/CD, maintainable application architecture",
     },
   ];
 
@@ -75,8 +75,8 @@ function About() {
             <span className="aboutTag">ABOUT ME</span>
             <h2>Building across technology, systems, and leadership.</h2>
             <p>
-              Software Engineer focused on full-stack development, AI/ML,
-              enterprise applications, and AI-assisted development.
+              Software Engineer focused on full-stack engineering, applied AI/ML,
+              enterprise applications, and secure system development.
             </p>
           </header>
 
@@ -110,7 +110,7 @@ function About() {
           <section className="aboutCard technicalCard">
             <div className="sectionEyebrow">CORE TECHNICAL KNOWLEDGE</div>
             <h3 className="sectionTitle">
-              Full Stack Development, AI / ML &amp; AI-Assisted Development
+              Full-Stack Engineering, Applied AI / ML &amp; Secure Systems
             </h3>
 
             <div className="technicalGrid">
@@ -118,7 +118,6 @@ function About() {
                 <article className="technicalItem" key={area.title}>
                   <span className="technicalLabel">{area.title}</span>
                   <p>{area.items}</p>
-                  <span className="hoverHint">Hover to expand</span>
                 </article>
               ))}
             </div>
@@ -431,34 +430,6 @@ function About() {
 
 // ================= Navbar.js =================
 function Navbar({ mode, setMode }) {
-  const [timezone, setTimezone] = useState("Asia/Kolkata");
-  const [now, setNow] = useState(new Date());
-
-  const timezones = [
-    { id: "Asia/Kolkata", label: "India", short: "IST" },
-    { id: "Europe/London", label: "London", short: "GMT / BST" },
-    { id: "America/New_York", label: "New York", short: "ET" },
-    { id: "America/Los_Angeles", label: "Los Angeles", short: "PT" },
-    { id: "Asia/Tokyo", label: "Tokyo", short: "JST" },
-    { id: "Asia/Dubai", label: "Dubai", short: "GST" },
-    { id: "Australia/Sydney", label: "Sydney", short: "AEDT / AEST" },
-  ];
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const formattedTime = new Intl.DateTimeFormat("en-GB", {
-    timeZone: timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23",
-  }).format(now);
-
-  const currentZone = timezones.find((zone) => zone.id === timezone) || timezones[0];
-
   const navigateTo = (id) => {
     const target = document.getElementById(id);
     if (!target) return;
@@ -483,40 +454,16 @@ function Navbar({ mode, setMode }) {
 
   const modeText =
     mode === "cyber"
-      ? "Cyber Mode"
+      ? "Studio"
       : mode === "dark"
-      ? "Dark Mode"
-      : "Light Mode";
+      ? "Night"
+      : "Paper";
 
   return (
     <nav className="navbar">
-      <div className="clockWrap">
-        <button
-          type="button"
-          className="clockButton"
-          aria-label="Current time and timezone selector"
-        >
-          <span className="clockDot" />
-          <strong>{formattedTime}</strong>
-          <span className="zoneName">{currentZone.id}</span>
-          <span className="clockChevron">⌄</span>
-        </button>
-
-        <div className="timezoneMenu">
-          <div className="timezoneTitle">SELECT TIMEZONE</div>
-          {timezones.map((zone) => (
-            <button
-              key={zone.id}
-              type="button"
-              className={`timezoneOption ${zone.id === timezone ? "selected" : ""}`}
-              onClick={() => setTimezone(zone.id)}
-            >
-              <span>{zone.label}</span>
-              <small>{zone.short}</small>
-            </button>
-          ))}
-        </div>
-      </div>
+      <a className="brandMark" href="#home" aria-label="Anurag Karmakar, home">
+        AK <span>ENGINEERING</span>
+      </a>
 
       
 
@@ -532,7 +479,7 @@ function Navbar({ mode, setMode }) {
   <button type="button" onClick={() => navigateTo("contact")}>Contact</button>
 </div>
 
-      <button type="button" className="modeButton" onClick={nextMode}>
+      <button type="button" className="modeButton" onClick={nextMode} aria-label={`Current theme ${modeText}. Switch theme`}>
         {modeText}
       </button>
 
@@ -1246,85 +1193,41 @@ function Contact() {
 // ================= Hero.js (custom split-screen landing) =================
 function Hero() {
   const name = "ANURAG KARMAKAR";
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activePhoto, setActivePhoto] = useState(0);
-
-  const demoPhotos = [
+  const [activeFocus, setActiveFocus] = useState(0);
+  const focusAreas = [
     {
-      src: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
-      alt: "Close-up of a circuit board used as a technology portfolio demo image",
-      label: "Technology & Engineering",
+      label: "Enterprise",
+      title: "Systems built for real workflows.",
+      description: "Enterprise applications, ServiceNow workspaces, and end-to-end automation.",
+      tools: ["TypeScript", "Vue.js", "Spring Boot", "ServiceNow"],
     },
     {
-      src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85",
-      alt: "People collaborating around computers",
-      label: "Building Digital Products",
+      label: "AI + data",
+      title: "Useful intelligence, connected to data.",
+      description: "Full-stack products, analytics, and applied AI/ML workflows.",
+      tools: ["Python", "FastAPI", "PostgreSQL", "LLM workflows"],
     },
     {
-      src: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=85",
-      alt: "Cybersecurity and digital technology visual",
-      label: "AI • Cloud • Full Stack",
+      label: "Security",
+      title: "Engineering with risk in view.",
+      description: "Security research, fuzzing, and vulnerability-focused development.",
+      tools: ["Fuzzing", "Hack The Box", "Cybersecurity", "Testing"],
     },
   ];
-
-  useEffect(() => {
-    let ticking = false;
-
-    const updateScrollProgress = () => {
-      if (ticking) return;
-      ticking = true;
-
-      window.requestAnimationFrame(() => {
-        const travel = Math.max(window.innerHeight * 0.9, 1);
-        const progress = Math.min(Math.max(window.scrollY / travel, 0), 1);
-        setScrollProgress(progress);
-        ticking = false;
-      });
-    };
-
-    updateScrollProgress();
-    window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    window.addEventListener("resize", updateScrollProgress);
-
-    return () => {
-      window.removeEventListener("scroll", updateScrollProgress);
-      window.removeEventListener("resize", updateScrollProgress);
-    };
-  }, []);
-
-  const nextPhoto = () => {
-    setActivePhoto((current) => (current + 1) % demoPhotos.length);
-  };
-
-  const previousPhoto = () => {
-    setActivePhoto((current) => (current - 1 + demoPhotos.length) % demoPhotos.length);
-  };
-
-  const copyStyle = {
-    flexBasis: `${55 + scrollProgress * 45}%`,
-    transform: scrollProgress > 0.58 ? "translateX(0)" : `translateX(${scrollProgress * 9}vw)`,
-  };
-
-  const galleryStyle = {
-    flexBasis: `${45 * (1 - scrollProgress)}%`,
-    opacity: 1 - scrollProgress,
-    transform: `translate3d(${scrollProgress * 6}vw, ${scrollProgress * -18}px, 0) scale(${1 - scrollProgress * 0.12})`,
-    pointerEvents: scrollProgress > 0.92 ? "none" : "auto",
-  };
+  const selectedFocus = focusAreas[activeFocus];
 
   return (
     <>
       <section
         id="home"
-        className={`heroSplitStage ${scrollProgress > 0.58 ? "is-centered" : ""}`}
-        style={{ "--hero-progress": scrollProgress }}
+        className="heroSplitStage"
       >
         <div className="heroSplitPin">
           <div className="heroGridTexture" aria-hidden="true" />
 
 
           <div className="heroSplitLayout">
-            <div className="heroSplitCopy" style={copyStyle}>
+            <div className="heroSplitCopy">
               <div className="heroSplitInner">
                 <div className="badge">
                   <span className="badge-dot" />
@@ -1332,32 +1235,16 @@ function Hero() {
                 </div>
 
                 <h1 className="name-container" aria-label={name}>
-                  {name.split(" ").map((word, wordIndex) => (
-                    <span
-                      key={word}
-                      className={`name-word ${wordIndex === 1 ? "name-surname" : ""}`}
-                      aria-hidden="true"
-                    >
-                      {word.split("").map((letter, index) => (
-                        <span className="name-letter" key={`${letter}-${index}`}>
-                          {letter}
-                        </span>
-                      ))}
-                    </span>
-                  ))}
+                  <span className="name-word">ANURAG</span>
+                  <span className="name-word name-surname">KARMAKAR</span>
                 </h1>
 
                 <div className="heroAbout">
-                  <h2>About Me</h2>
+                  <h2>Software engineer. Systems thinker.</h2>
                   <p>
-                    I design enterprise systems, AI-enabled workflows, and
-                    resilient digital products that move teams from prototype
-                    to production with confidence.
-                  </p>
-                  <p className="heroAboutExtra">
-                    My work spans ServiceNow, full-stack development, and AI
-                    integrations, with a focus on reliable systems that solve
-                    real operational problems.
+                    I build enterprise applications, intelligent workflows, and
+                    full-stack products, connecting thoughtful engineering to
+                    problems people actually need solved.
                   </p>
                 </div>
 
@@ -1390,61 +1277,44 @@ function Hero() {
 
             <aside
               className="heroPhotoGallery"
-              style={galleryStyle}
-              aria-label="Portfolio photo gallery"
+              aria-label="Engineering focus explorer"
             >
-              <div className="photoGalleryHeading">
-                <span className="photoGalleryEyebrow">A glimpse into my world</span>
-                <span className="photoGalleryHint">Hover • Explore</span>
-              </div>
-
-              <div className="photoStack">
-                {demoPhotos.map((photo, index) => {
-                  const offset = (index - activePhoto + demoPhotos.length) % demoPhotos.length;
-                  return (
+              <div className="focusPanel">
+                <div className="focusPanelHeader">
+                  <span>ENGINEERING FOCUS</span>
+                  <span>0{activeFocus + 1} / 0{focusAreas.length}</span>
+                </div>
+                <div className="focusTabs" role="group" aria-label="Choose an engineering focus">
+                  {focusAreas.map((area, index) => (
                     <button
+                      key={area.label}
                       type="button"
-                      className={`photoCard photoCard-${offset} ${index === activePhoto ? "photoCardActive" : ""}`}
-                      key={photo.src}
-                      onClick={() => setActivePhoto(index)}
-                      aria-label={`Show ${photo.label}`}
-                      tabIndex={scrollProgress > 0.92 ? -1 : 0}
+                      aria-pressed={index === activeFocus}
+                      className={index === activeFocus ? "focusTab active" : "focusTab"}
+                      onClick={() => setActiveFocus(index)}
                     >
-                      <img src={photo.src} alt={photo.alt} draggable="false" />
-                      <span className="photoCardOverlay">
-                        <span>{photo.label}</span>
-                        <span className="photoCardArrow">↗</span>
-                      </span>
+                      {area.label}
                     </button>
-                  );
-                })}
-              </div>
-
-              <div className="photoGalleryControls">
-                <div className="photoGalleryDots" aria-label="Choose a photo">
-                  {demoPhotos.map((photo, index) => (
-                    <button
-                      key={photo.src}
-                      type="button"
-                      className={index === activePhoto ? "photoDot active" : "photoDot"}
-                      onClick={() => setActivePhoto(index)}
-                      aria-label={`Show photo ${index + 1}`}
-                      aria-pressed={index === activePhoto}
-                    />
                   ))}
                 </div>
-                <div className="photoGalleryArrows">
-                  <button type="button" onClick={previousPhoto} aria-label="Previous photo">←</button>
-                  <button type="button" onClick={nextPhoto} aria-label="Next photo">→</button>
+                <div className="focusReadout" role="tabpanel" aria-live="polite" key={selectedFocus.label}>
+                  <span className="focusIndex">FOCUS / 0{activeFocus + 1}</span>
+                  <h2>{selectedFocus.title}</h2>
+                  <p>{selectedFocus.description}</p>
+                  <div className="focusTools" aria-label="Relevant technologies">
+                    {selectedFocus.tools.map((tool) => <span key={tool}>{tool}</span>)}
+                  </div>
+                </div>
+                <div className="focusPanelFooter">
+                  <span className="focusSignal" />
+                  <span>BUILD · TEST · ITERATE</span>
+                  <span>IND / 2026</span>
                 </div>
               </div>
-              <p className="photoReplaceNote">
-                Demo photos — replace these image URLs with your own photos later.
-              </p>
             </aside>
           </div>
 
-          <div className={`heroScrollCue ${scrollProgress > 0.85 ? "heroScrollCueHidden" : ""}`}>
+          <div className="heroScrollCue">
             <span className="scrollCueLine" />
             <span>SCROLL TO EXPLORE</span>
           </div>
@@ -2271,6 +2141,74 @@ function TechStack() {
 // ================= ProjectShowcase.js =================
 const projects = [
   {
+    title: "GeoPulse Earth",
+    category: "Geospatial",
+    url: "https://github.com/AnuragkGithub/Geo-Pulse-AI",
+    demoUrl: "https://geo-pulse-ai.vercel.app/",
+    desc: "Explore Bengaluru with NASA Earth-observation layers, draw GeoJSON areas, and optionally share consenting field-device locations.",
+    stack: ["Vue 3", "FastAPI", "Leaflet", "NASA GIBS"],
+    visual: "geopulse",
+    featured: true,
+  },
+  {
+    title: "SmartVision",
+    category: "Computer Vision",
+    url: "https://github.com/AnuragkGithub/smartVision",
+    demoUrl: "https://smart-vision-amber.vercel.app/",
+    desc: "Reference-based image screening with highlighted differences, a human review shortlist, supervisor approval, and CSV records.",
+    stack: ["React", "Node.js", "Sharp", "Image analysis"],
+    visual: "smartvision",
+    featured: true,
+  },
+  {
+    title: "CIVIC360",
+    category: "Product Engineering",
+    url: "https://github.com/AnuragkGithub/NewsHub",
+    demoUrl: "https://news-hub-kappa-beryl.vercel.app/",
+    desc: "A current-affairs and exam-preparation workspace with source-linked news, timelines, saved stories, and daily quizzes.",
+    stack: ["React", "Express", "RSS", "Vite"],
+    visual: "civic360",
+    featured: true,
+  },
+  {
+    title: "AutoVerse",
+    category: "Product Engineering",
+    url: "https://github.com/AnuragkGithub/AI-CarVerse",
+    demoUrl: "https://ai-car-verse.vercel.app/",
+    desc: "A vehicle discovery prototype with catalogue search, trim comparison, saved cars, configuration, and an EMI calculator.",
+    stack: ["React", "Vite", "Vehicle data", "UI systems"],
+    visual: "autoverse",
+    featured: true,
+  },
+  {
+    title: "TraceBack AI",
+    category: "Developer Tools",
+    url: "https://github.com/AnuragkGithub/TraceBack-AI",
+    demoUrl: "https://trace-back-ai-omega.vercel.app/",
+    desc: "A debugging mentor that explains Python errors, proposes a minimal fix, and suggests a regression test; submitted code is not executed.",
+    stack: ["Next.js", "TypeScript", "Python", "AI"],
+    visual: "traceback",
+    featured: true,
+  },
+  {
+    title: "DecisionTrace AI",
+    category: "AI Systems",
+    url: "https://github.com/AnuragkGithub/DecisionTrace-AI",
+    desc: "A local procurement-audit prototype with evidence-linked decisions, deterministic policy checks, trace replay, checkpoint recovery, and audit reports.",
+    stack: ["Python", "Streamlit", "Agent workflows", "Audit trails"],
+    visual: "decisiontrace",
+    featured: true,
+  },
+  {
+    title: "Project Rush",
+    category: "3D & Games",
+    url: "https://github.com/AnuragkGithub/DevRelay",
+    desc: "A playable 3D endless-runner prototype built in Godot, with lane switching, jumps, slides, obstacle collisions, and score tracking.",
+    stack: ["Godot 4.8", "GDScript", "3D", "Game systems"],
+    visual: "projectrush",
+    featured: true,
+  },
+  {
     title: "AgentOps-AI",
     category: "AI & Data",
     url: "https://github.com/AnuragkGithub/AgentOps-AI",
@@ -2339,24 +2277,45 @@ const projects = [
 ];
 
 function ProjectShowcase() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const categories = ["All", "AI & Data", "Analytics", "Automation", "Platforms", "Web apps"];
-  const visibleProjects = activeCategory === "All"
-    ? projects
-    : projects.filter((project) => project.category === activeCategory);
+  const [activeCategory, setActiveCategory] = useState("Featured");
+  const [searchTerm, setSearchTerm] = useState("");
+  const categories = ["Featured", "All", ...new Set(projects.map((project) => project.category))];
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+  const visibleProjects = projects.filter((project) => {
+    const matchesCategory = activeCategory === "Featured"
+      ? project.featured
+      : activeCategory === "All" || project.category === activeCategory;
+    const searchableText = `${project.title} ${project.category} ${project.desc} ${project.stack?.join(" ") || ""}`.toLowerCase();
+    return matchesCategory && (!normalizedSearch || searchableText.includes(normalizedSearch));
+  });
 
   return (
     <section id="projects" className="projectSection">
       <div className="projectHeader">
-        <span>MY WORK</span>
-        <h1 className="my-work-title">
-  <span>Open-source platforms, AI systems,</span>
-  <span>and enterprise-grade applications.</span>
-</h1>
+        <span>SELECTED SYSTEMS · {projects.length} PROJECTS</span>
+        <h2 className="my-work-title">
+          <span>Built for real problems.</span>
+          <span>Designed to be explored.</span>
+        </h2>
         <p>Browse selected work across AI, analytics, automation, and application development.</p>
       </div>
 
       <div className="projectBrowse">
+        <label className="projectSearch">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder="Search projects"
+            aria-label="Search projects by name, category, or description"
+          />
+          {searchTerm && (
+            <button type="button" onClick={() => setSearchTerm("")} aria-label="Clear project search">
+              Clear
+            </button>
+          )}
+        </label>
         <div className="projectFilters" role="group" aria-label="Filter projects by category">
           {categories.map((category) => (
             <button
@@ -2371,25 +2330,45 @@ function ProjectShowcase() {
           ))}
         </div>
         <p className="projectCount" aria-live="polite">
-          {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
+          {visibleProjects.length} / {projects.length} {visibleProjects.length === 1 ? "PROJECT" : "PROJECTS"}
         </p>
       </div>
 
       <div className="cardsGrid">
         {visibleProjects.map((project) => (
-          <a
-            key={project.title}
-            href={project.url}
-            target="_blank"
-            rel="noreferrer"
-            className="projectCard"
-          >
-            <span className="projectCategory">{project.category}</span>
-            <div className="projectTitle">{project.title}</div>
+          <article key={project.title} className="projectCard">
+            <div className={`projectVisual projectVisual-${project.visual || "archive"}`} aria-hidden="true">
+              <span className="visualMeta">{project.featured ? "SELECTED BUILD" : "PROJECT ARCHIVE"}</span>
+              <span className="visualSymbol">{project.visual === "geopulse" ? "12.9716° N" : project.visual === "smartvision" ? "Δ / REVIEW" : project.visual === "civic360" ? "C360 / BRIEF" : project.visual === "autoverse" ? "AUTO / 13" : project.visual === "traceback" ? "TRACE / 01" : project.visual === "decisiontrace" ? "EVIDENCE → DECISION" : project.visual === "projectrush" ? "LANE / 03" : "BUILD / OPEN"}</span>
+              <span className="visualAccent" />
+              <span className="visualFoot">{project.stack?.slice(0, 2).join(" · ") || "OPEN SOURCE"}</span>
+            </div>
+            <div className="projectCardHeading">
+              <span className="projectCategory">{project.category}</span>
+              <span className="projectStatus">{project.featured ? "FEATURED" : "ARCHIVE"}</span>
+            </div>
+            <h3 className="projectTitle">{project.title}</h3>
             <p>{project.desc}</p>
-            <span className="projectLink">View source on GitHub <span aria-hidden="true">↗</span></span>
-          </a>
+            {project.stack && (
+              <div className="projectStack" aria-label="Technologies">
+                {project.stack.map((item) => <span key={item}>{item}</span>)}
+              </div>
+            )}
+            <div className="projectActions">
+              {project.demoUrl && (
+                <a href={project.demoUrl} target="_blank" rel="noreferrer" className="projectLink">
+                  Open live demo <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              <a className="projectSource" href={project.url} target="_blank" rel="noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
         ))}
+        {visibleProjects.length === 0 && (
+          <p className="projectEmpty" role="status">No projects match that search. Try a different term or category.</p>
+        )}
       </div>
 
       <style jsx>{`
@@ -2450,8 +2429,8 @@ function ProjectShowcase() {
 }
         .cardsGrid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-          gap: 26px;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+          gap: 18px;
           max-width: 1280px;
           margin: 0 auto;
           counter-reset: project;
@@ -2509,10 +2488,11 @@ function ProjectShowcase() {
 }
         .projectCard {
           position: relative;
-          display: block;
+          display: flex;
+          flex-direction: column;
           overflow: hidden;
-          padding: 28px;
-          min-height: 220px;
+          padding: 12px;
+          min-height: 405px;
           border-radius: 8px;
           background: var(--panel);
           border: 1px solid var(--border);
@@ -2534,22 +2514,119 @@ function ProjectShowcase() {
         }
 
         .projectCard:hover {
-          transform: translateY(-4px);
+          transform: translateY(-3px);
           border-color: var(--accent);
           background: var(--panel-strong);
           box-shadow: 0 20px 80px rgba(0, 0, 0, 0.22);
         }
 
         .projectTitle {
-          font-size: 1.25rem;
+          font-size: 1.5rem;
           font-weight: 700;
-          margin-bottom: 16px;
+          margin: 0 0 10px;
           color: var(--text);
+        }
+
+        .projectVisual {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          min-height: 170px;
+          aspect-ratio: 1.9 / 1;
+          overflow: hidden;
+          padding: 15px;
+          margin-bottom: 18px;
+          border: 1px solid rgba(24, 32, 46, 0.15);
+          border-radius: 3px;
+          background-color: #26374a;
+          background-image:
+            linear-gradient(rgba(240, 244, 247, 0.09) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(240, 244, 247, 0.09) 1px, transparent 1px);
+          background-size: 24px 24px;
+          color: #f4f6f3;
+        }
+
+        .projectVisual::after {
+          position: absolute;
+          inset: auto 0 0;
+          height: 3px;
+          content: "";
+          background: var(--accent);
+        }
+
+        .projectVisual::before {
+          position: absolute;
+          top: 22%;
+          right: 12%;
+          width: 34%;
+          height: 54%;
+          content: "";
+          border: 1px solid rgba(244, 246, 243, 0.42);
+          background: linear-gradient(145deg, rgba(244, 246, 243, 0.16), transparent 72%);
+          transform: skewY(-9deg);
+        }
+
+        .visualMeta,
+        .visualFoot {
+          position: relative;
+          z-index: 1;
+          font-family: var(--font-mono);
+          font-size: 0.58rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .visualSymbol {
+          position: relative;
+          z-index: 1;
+          width: fit-content;
+          max-width: 100%;
+          padding: 10px 12px;
+          border: 1px solid rgba(244, 246, 243, 0.34);
+          background: rgba(11, 18, 26, 0.42);
+          font-family: var(--font-display);
+          font-size: clamp(1.05rem, 2vw, 1.65rem);
+          font-weight: 700;
+          overflow-wrap: anywhere;
+        }
+
+        .projectVisual-geopulse { --accent: #8bd2b1; background-color: #203e3a; background-image: linear-gradient(33deg, transparent 44%, rgba(139, 210, 177, .24) 45% 47%, transparent 48%), linear-gradient(146deg, transparent 56%, rgba(244, 246, 243, .18) 57% 59%, transparent 60%), linear-gradient(rgba(240, 244, 247, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(240, 244, 247, 0.09) 1px, transparent 1px); }
+        .projectVisual-geopulse::before { width: 12px; height: 12px; top: 49%; right: 39%; border: 3px solid #8bd2b1; border-radius: 50%; background: rgba(139, 210, 177, .28); transform: none; box-shadow: 0 0 0 8px rgba(139, 210, 177, .12); }
+        .projectVisual-smartvision { --accent: #bfdc58; background-color: #303a36; background-image: linear-gradient(90deg, transparent 49.5%, rgba(244, 246, 243, .34) 50%, transparent 50.5%), repeating-linear-gradient(0deg, transparent 0 20px, rgba(244, 246, 243, .035) 21px 22px); }
+        .projectVisual-smartvision::before { right: 17%; width: 19%; border-color: #bfdc58; background: linear-gradient(135deg, transparent 48%, rgba(191, 220, 88, .3) 49% 58%, transparent 59%); transform: rotate(2deg); }
+        .projectVisual-civic360 { --accent: #e8b477; background-color: #30364c; background-image: repeating-linear-gradient(0deg, transparent 0 26px, rgba(244, 246, 243, .08) 27px 28px); }
+        .projectVisual-civic360::before { right: 10%; width: 31%; border-color: rgba(232, 180, 119, .75); background: linear-gradient(0deg, rgba(232, 180, 119, .48) 0 3px, transparent 3px 13px, rgba(244, 246, 243, .2) 13px 15px, transparent 15px); transform: none; }
+        .projectVisual-autoverse { --accent: #d4d8e0; background-color: #283240; background-image: radial-gradient(ellipse at 73% 66%, rgba(212, 216, 224, .26), transparent 38%), linear-gradient(0deg, rgba(11, 18, 26, .55), transparent 50%); }
+        .projectVisual-autoverse::before { top: 40%; right: 18%; width: 38%; height: 26%; border-radius: 48% 52% 17% 16%; background: linear-gradient(180deg, rgba(212, 216, 224, .4), rgba(212, 216, 224, .08)); transform: skewY(-5deg); }
+        .projectVisual-traceback { --accent: #9fb0ff; background-color: #202c41; background-image: repeating-linear-gradient(0deg, transparent 0 21px, rgba(244, 246, 243, .065) 22px 23px); }
+        .projectVisual-traceback::before { top: 29%; right: 10%; width: 37%; height: 14px; border: 0; border-left: 14px solid rgba(159, 176, 255, .75); background: rgba(159, 176, 255, .2); transform: none; }
+        .projectVisual-decisiontrace { --accent: #8ad0c4; background-color: #183a3c; background-image: radial-gradient(circle at 16% 45%, #8ad0c4 0 4px, transparent 5px), radial-gradient(circle at 46% 45%, rgba(138, 208, 196, .75) 0 4px, transparent 5px), radial-gradient(circle at 78% 45%, #8ad0c4 0 4px, transparent 5px), linear-gradient(90deg, transparent 16%, rgba(138, 208, 196, .55) 17% 78%, transparent 79%); }
+        .projectVisual-decisiontrace::before { top: 34%; right: 20%; width: 16%; height: 29%; border-color: rgba(138, 208, 196, .68); background: rgba(138, 208, 196, .12); transform: none; }
+        .projectVisual-projectrush { --accent: #d7dd70; background-color: #344237; background-image: linear-gradient(0deg, transparent 49%, rgba(215, 221, 112, .36) 50%, transparent 51%), linear-gradient(90deg, transparent 49%, rgba(244, 246, 243, .2) 50%, transparent 51%); perspective: 400px; }
+        .projectVisual-projectrush::before { top: 19%; right: 29%; width: 32%; height: 67%; border-color: rgba(215, 221, 112, .5); background: repeating-linear-gradient(0deg, transparent 0 16px, rgba(215, 221, 112, .2) 17px 18px); transform: perspective(120px) rotateX(18deg); }
+        .projectVisual-archive { --accent: var(--accent-soft); }
+
+        .projectCardHeading,
+        .projectActions {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+
+        .projectCardHeading { min-height: 25px; }
+
+        .projectStatus {
+          color: var(--text-muted);
+          font-family: var(--font-mono);
+          font-size: 0.57rem;
+          letter-spacing: 0.08em;
         }
 
         .projectCategory {
           display: inline-block;
-          margin: 0 44px 16px 0;
+          margin: 0;
           color: var(--accent);
           font-size: 0.72rem;
           font-weight: 800;
@@ -2558,10 +2635,27 @@ function ProjectShowcase() {
         }
 
         .projectCard p {
-          margin: 0 0 24px;
-          color: var(--text);
-          line-height: 1.8;
-          min-height: 68px;
+          flex: 1;
+          margin: 0 0 15px;
+          color: var(--text-muted);
+          line-height: 1.65;
+          font-size: 0.9rem;
+        }
+
+        .projectStack {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-bottom: 14px;
+        }
+
+        .projectStack span {
+          padding: 5px 7px;
+          border: 1px solid var(--border);
+          border-radius: 2px;
+          color: var(--text-muted);
+          font-family: var(--font-mono);
+          font-size: 0.6rem;
         }
 
         .projectLink {
@@ -2573,6 +2667,14 @@ function ProjectShowcase() {
           font-weight: 600;
           word-break: break-word;
         }
+
+        .projectSource {
+          color: var(--text-muted);
+          font-family: var(--font-mono);
+          font-size: 0.69rem;
+        }
+
+        .projectActions { min-height: 30px; margin-top: auto; }
 
         @media (max-width: 880px) {
           .projectSection {
@@ -2664,7 +2766,6 @@ export default function Home({ mode = "cyber", setMode = () => {} }) {
   }, []);
   return (
     <div className={`app ${mode}`}>
-      <CustomCursor />
       <Navbar mode={mode} setMode={setMode} />
       <main>
         <Hero mode={mode} />
@@ -2672,7 +2773,6 @@ export default function Home({ mode = "cyber", setMode = () => {} }) {
         <Experience mode={mode} />
         <ProjectShowcase />
         <TechStack />
-        <FeaturedCaseStudy />
         <Contact />
       </main>
     </div>

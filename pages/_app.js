@@ -73,6 +73,8 @@ export default function App({ Component, pageProps }) {
           name="description"
           content="Software engineer building enterprise systems, ServiceNow workspaces, full-stack products and AI workflows."
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </Head>
       <Global3DBackground />
